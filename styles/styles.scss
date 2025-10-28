@@ -1,0 +1,159 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+
+
+/* --- Breakpoints con Sass ---*/
+$bp-sm: 30rem;
+$bp-md: 48rem;
+$bp-lg: 64rem;
+$bp-xl: 80rem;
+
+/*Mixin reutilizable para media queries */
+@mixin mq($from){
+    @media(min-width: $from){
+        @content;
+    }
+}
+
+:root{
+    --clr-red: hsl(0, 78%, 62%);
+    --clr-cyan: hsl(180, 62%, 55%);
+    --clr-orange: hsl(34, 97%, 64%);
+    --clr-blue: hsl(212, 86%, 64%);
+    --clr-gray-500: hsl(234, 12%, 34%);
+    --clr-gray-400: hsl(212, 6%, 44%);
+    --clr-white: hsl(0, 0%, 100%);
+    --bg: hsl(0 0% 98%);
+
+    --ff: 'Poppins', sans-serif;
+
+    --fs-body: clamp(0.975rem, 0.85rem + 0.3vw, 1rem);
+
+    --gap: 1.5rem;
+    --radius: 0.5rem;
+    --shadow: 0 20px 25px -5px hsl(213 20% 20% / 0.15);
+
+    --bp-md: 48rem;
+    --maxw: 69.5rem;
+}
+
+*{
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+}
+
+body{
+    background-color: var(--bg);
+    margin: 0;
+    font-family: var(--ff);
+    font-size: var(--fs-body);
+    color: var(--clr-gray-500);
+    line-height: 1.6;
+}
+
+.wrapper{
+    width: min(100% - 2.5rem, var(--maxw));
+    margin-inline: auto;
+    padding-block-end: clamp(2rem, 6vw,3rem);
+}
+
+.header{
+    text-align: center;
+    margin-block: clamp(3rem,6vw,6rem);
+
+    h1{
+        margin: 0 0 0.75rem;
+        font-weight: 200;
+        font-size: clamp(1.5rem, 1.1rem + 2.2vw, 2.25rem);
+    }
+
+    strong{
+        display: block;
+        font-weight: 600;
+    }
+
+    p{
+        margin: 0 auto;
+        color: var(--clr-gray-400);
+        font-size: clamp(1rem, 0.9rem + 0.6vw, 1.125rem);
+        max-width: 55ch;
+    }
+
+}
+
+.grid{
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--gap);
+    margin-block: clamp(2rem,6vw,4rem);
+
+    
+
+    .card{
+        display: grid;
+        background-color: var(--clr-white);
+        box-shadow: var(--shadow);
+        padding: 1rem 2rem 3rem;
+        border-radius: var(--radius);
+
+        h2{
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        p{
+            margin-top: 0;
+            margin-bottom: 2rem;
+        }
+
+        img{
+            justify-self: end;
+        }
+
+        &--cyan{
+            border-top: 5px solid var(--clr-cyan);
+        }
+
+        &--red{
+            border-top: 5px solid var(--clr-red);
+        }
+
+        &--orange{
+            border-top: 5px solid var(--clr-orange);
+        }
+
+        &--blue{
+            border-top: 5px solid var(--clr-blue);
+        }
+    }
+}
+
+@include mq($bp-md){
+    
+    .grid{
+        grid-template-columns: 1fr 1fr 1fr;
+
+        .card{
+            
+            &--cyan{
+                grid-column: 1;
+                grid-row: 1 / span 2;
+                align-self: center;
+            }
+
+            &--orange{
+                grid-column: 2;
+
+            }
+            
+            &--blue{
+                grid-column: 3;
+                grid-row: 1 / span 2;
+                align-self: center;
+            }
+        }
+    }
+
+}
